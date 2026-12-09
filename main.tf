@@ -9,5 +9,13 @@ resource "aws_eks_access_entry" "eks_access_entries" {
   tags_all          = each.value.tags_all
   type              = each.value.type
   user_name         = each.value.user_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
